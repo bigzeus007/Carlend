@@ -38,17 +38,13 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "default-unsafe-secret-key")
-#DATABASE_URL = "postgresql://postgres:HbsatcAhaSUtHTNBgMdWMaZVoTmBzhpO@junction.proxy.rlwy.net:57638/railway"
+SECRET_KEY = env("DJANGO_SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 #DEBUG = True
 #DEBUG = os.getenv("DEBUG", "True") == "True"
 
-if ENVIRONMENT == 'development':
-    DEBUG=True
-else:
-    DEBUG=False
+DEBUG = ENVIRONMENT == "development" and env.bool("DEBUG", default=False)
 
 
 # Allowed hosts
